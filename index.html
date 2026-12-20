@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split Bill</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Split Bill</h1>
+    </header>
+
+    <main>
+
+        <!-- Peserta -->
+        <section id="bagianPeserta">
+            <h2>Daftar Peserta</h2>
+
+            <form id="formPeserta">
+                <label for="namaPeserta">Nama Peserta</label>
+                <input
+                    type="text"
+                    id="namaPeserta"
+                    placeholder="Masukkan nama peserta">
+
+                <button type="submit" id="tombolTambahPeserta">
+                    Tambah Peserta
+                </button>
+            </form>
+
+            <div id="daftarPeserta"></div>
+        </section>
+
+
+        <!-- Menu -->
+        <section id="bagianMenu">
+            <h2>Tambah Menu</h2>
+
+            <form id="formMenu">
+
+                <div class="grup-form">
+                    <label for="namaMenu">Nama Menu</label>
+                    <input
+                        type="text"
+                        id="namaMenu"
+                        placeholder="mana menu"
+                        required
+                    >
+                </div>
+
+                <div class="grup-form">
+                    <label for="hargaMenu">Harga (Rp)</label>
+                    <input
+                        type="number"
+                        id="hargaMenu"
+                        placeholder="harga"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="grup-form">
+                    <label for="jumlahMenu">Jumlah</label>
+                    <input
+                        type="number"
+                        id="jumlahMenu"
+                        value="1"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="grup-form">
+                    <p>Pilih Peserta</p>
+                    <div id="pilihanPesertaMenu">
+                        <p>Tambah peserta</p>
+                    </div>
+                </div>
+
+                <button type="submit" id="tombolTambahMenu">
+                    Tambah Menu
+                </button>
+
+            </form>
+        </section>
+
+
+        <!-- Daftar Pesanan -->
+        <section id="bagianPesanan">
+            <h2>Daftar Pesanan</h2>
+
+            <div id="daftarMenu"></div>
+
+            <div class="total-tagihan">
+                <h3>Total Tagihan</h3>
+                <p id="totalTagihan">Rp0</p>
+            </div>
+        </section>
+
+
+        <!-- Bagian Hasil Pembagian -->
+        <section id="bagianHasil">
+            <h2>Hasil Pembagian</h2>
+
+            <button type="button" id="tombolHitung">
+                Hitung Tagihan
+            </button>
+
+            <div id="daftarHasil"></div>
+
+            <button type="button" id="tombolReset">
+                Reset Transaksi
+            </button>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0B1628;
+    color: #F5F7FA;
+}
+
+/* judul */
+header {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #101F35;
+    border-bottom: 1px solid #D6B15E;
+}
+
+header h1 {
+    color: #D6B15E;
+    font-size: 32px;
+}
+
+/* layout */
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/*cardnya*/
+section {
+    background-color: #162640;
+    padding: 25px;
+    border: 1px solid #293B56;
+    border-radius: 10px;
+}
+
+section h2 {
+    color: #D6B15E;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/*form*/
+.grup-form {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #F5F7FA;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    background-color: #0B1628;
+    color: #F5F7FA;
+    border: 1px solid #354967;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #D6B15E;
+}
+
+input::placeholder {
+    color: #8593A8;
+}
+
+/*tombol*/
+button {
+    padding: 10px 15px;
+    background-color: #D6B15E;
+    color: #0B1628;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #E6C779;
+}
+
+.tombol-hapus {
+    background-color: #A88643;
+}
+#tombolTambahPeserta {
+    margin-top: 10px;
+}
+
+/*daftar*/
+#daftarPeserta,
+#daftarMenu,
+#daftarHasil {
+    margin-top: 15px;
+}
+
+.item-peserta,
+.item-menu,
+.item-hasil {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: #101F35;
+    border: 1px solid #293B56;
+    border-radius: 6px;
+}
+
+
+/*milih*/
+#pilihanPesertaMenu {
+    padding: 12px;
+    background-color: #101F35;
+    border-radius: 6px;
+}
+
+.kotak-pilih-peserta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.kotak-pilih-peserta input {
+    width: auto;
+    accent-color: #D6B15E;
+}
+
+
+/*total*/
+.total-tagihan {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #354967;
+}
+
+#totalTagihan {
+    color: #D6B15E;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/*responsif*/
+@media (max-width: 768px) {
+
+    main {
+        width: 94%;
+        grid-template-columns: 1fr;
+    }
+
+    #bagianPesanan,
+    #bagianHasil {
+        grid-column: 1;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .total-tagihan {
+        gap: 8px;
+        flex-direction: column;
+    }
+}
