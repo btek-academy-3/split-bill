@@ -44,5 +44,5 @@ split-bill/
 Proyek ini dibuat sebagai tugas pembelajaran pengembangan website menggunakan HTML, CSS, dan JavaScript serta sebagai latihan kerja sama dalam pengembangan proyek menggunakan perintah/command GitHub.
 
 ## Pengembang
-- Azkat Tsuraya Fauziyah
+- Azka Tsuraya Fauziyah
 - Zaki Ramdhan Prasetyo
