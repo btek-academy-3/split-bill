@@ -1,4 +1,3 @@
-
 // Mengambil elemen dari HTML
 const formPeserta = document.getElementById("formPeserta");
 const namaPeserta = document.getElementById("namaPeserta");
@@ -20,10 +19,11 @@ const tombolReset = document.getElementById("tombolReset");
 // Menyimpan data peserta dan menu
 let peserta = [];
 let menu = [];
+let counterPeserta = 0;
 
 // Format angka menjadi Rupiah
 function formatRupiah(angka) {
-    return "Rp" + angka.toLocaleString("id-ID");
+    return "Rp" + Math.round(angka).toLocaleString("id-ID");
 }
 
 // Menambahkan peserta
@@ -47,29 +47,34 @@ formPeserta.addEventListener("submit", function(event) {
         return;
     }
 
+    if (peserta.length === 0) {
+        pilihanPesertaMenu.innerHTML = "";
+    }
+
     peserta.push(nama);
+    counterPeserta += 1;
 
     // Menampilkan peserta
     const item = document.createElement("p");
     item.textContent = nama;
     daftarPeserta.appendChild(item);
 
-    // Membuat pilihan peserta menggunakan radio button
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "pesertaMenu";
-    radio.value = nama;
-    radio.id = "peserta-" + peserta.length;
+    // Membuat pilihan peserta menggunakan checkbox
+    const wrapper = document.createElement("div");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "pesertaMenu";
+    checkbox.value = nama;
+    checkbox.id = "peserta-" + counterPeserta;
 
     const label = document.createElement("label");
-    label.htmlFor = radio.id;
+    label.htmlFor = checkbox.id;
     label.textContent = nama;
 
-    pilihanPesertaMenu.appendChild(radio);
-    pilihanPesertaMenu.appendChild(label);
-
-    // Memberi jarak antar pilihan
-    pilihanPesertaMenu.appendChild(document.createElement("br"));
+    wrapper.appendChild(checkbox);
+    wrapper.appendChild(label);
+    pilihanPesertaMenu.appendChild(wrapper);
 
     namaPeserta.value = "";
 });
@@ -103,30 +108,35 @@ formMenu.addEventListener("submit", function(event) {
         return;
     }
 
-    // Mengambil peserta yang dipilih
-    const pesertaTerpilih = document.querySelector(
-        'input[name="pesertaMenu"]:checked'
-    );
+    // Mengambil semua peserta yang dicentang
+    const pesertaTerpilih = Array.from(
+        document.querySelectorAll('input[name="pesertaMenu"]:checked')
+    ).map(function(cb) {
+        return cb.value;
+    });
 
-    if (!pesertaTerpilih) {
-        alert("Pilih peserta terlebih dahulu!");
+    if (pesertaTerpilih.length === 0) {
+        alert("Pilih minimal satu peserta terlebih dahulu!");
         return;
     }
 
-    const pemesan = pesertaTerpilih.value;
-
-    // Menyimpan data menu
+    // Menyimpan data menu dengan array pemesan
     menu.push({
         nama: nama,
         harga: harga,
         jumlah: jumlah,
-        pemesan: pemesan
+        pemesan: pesertaTerpilih
     });
 
-    // Mengosongkan input menu
+    // Mengosongkan input menu dan centang checkbox
     namaMenu.value = "";
     hargaMenu.value = "";
     jumlahMenu.value = "1";
+
+    document.querySelectorAll('input[name="pesertaMenu"]:checked')
+        .forEach(function(cb) {
+            cb.checked = false;
+        });
 
     tampilkanMenu();
 });
@@ -142,13 +152,12 @@ function tampilkanMenu() {
         total += subtotal;
 
         const baris = document.createElement("p");
-
         baris.textContent =
             item.nama + " - " +
             formatRupiah(item.harga) + " x " +
             item.jumlah + " = " +
             formatRupiah(subtotal) +
-            " (Pesanan: " + item.pemesan + ")";
+            " (Pesanan: " + item.pemesan.join(", ") + ")";
 
         daftarMenu.appendChild(baris);
     });
@@ -156,7 +165,7 @@ function tampilkanMenu() {
     totalTagihan.textContent = formatRupiah(total);
 }
 
-// Menghitung tagihan setiap peserta
+// Menghitung tagihan setiap peserta (termasuk patungan)
 tombolHitung.addEventListener("click", function() {
     if (peserta.length === 0) {
         alert("Belum ada peserta!");
@@ -168,22 +177,32 @@ tombolHitung.addEventListener("click", function() {
         return;
     }
 
+    const tagihanPeserta = {};
+    peserta.forEach(function(nama) {
+        tagihanPeserta[nama] = 0;
+    });
+
+    menu.forEach(function(item) {
+        const subtotal = item.harga * item.jumlah;
+        const jumlahPemesan = item.pemesan.length;
+
+        const bagianDasar = Math.floor(subtotal / jumlahPemesan);
+        const sisaRupiah = subtotal % jumlahPemesan;
+
+        item.pemesan.forEach(function(nama, index) {
+            if (Object.prototype.hasOwnProperty.call(tagihanPeserta, nama)) {
+                tagihanPeserta[nama] += bagianDasar + (index < sisaRupiah ? 1 : 0);
+            }
+        });
+    });
+
     daftarHasil.innerHTML = "";
 
     peserta.forEach(function(nama) {
-        let totalPeserta = 0;
-
-        menu.forEach(function(item) {
-            if (item.pemesan === nama) {
-                totalPeserta += item.harga * item.jumlah;
-            }
-        });
-
         const hasil = document.createElement("p");
-
         hasil.textContent =
             nama + " harus membayar " +
-            formatRupiah(totalPeserta);
+            formatRupiah(tagihanPeserta[nama]);
 
         daftarHasil.appendChild(hasil);
     });
@@ -201,6 +220,7 @@ tombolReset.addEventListener("click", function() {
 
     peserta = [];
     menu = [];
+    counterPeserta = 0;
 
     daftarPeserta.innerHTML = "";
     pilihanPesertaMenu.innerHTML =
